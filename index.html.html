@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+        }
+
+        /* Novos estilos para promoções (mantidos) */
+
+        :root {
+            --orange-50: #fff7ed;
+            --orange-100: #ffedd5;
+            --orange-200: #fed7aa;
+            --orange-300: #fdba74;
+            --orange-400: #fb923c;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --orange-700: #c2410c;
+            --orange-800: #9a3412;
+            --orange-900: #7c2d12;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 0.5rem;
+            --radius-sm: 0.25rem;
+            --radius-lg: 0.75rem;
+        }
+
+        /* Estilos do modal PIX e progress bar removidos */
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Estilos adicionais para promoções, adaptados para sua página */
+
+        .promotions {
+            margin-top: 1.5rem;
+        }
+
+        .promotions-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            /* Ajustado para ser consistente com o texto da sua página */
+            font-weight: 500;
+            color: var(--gray-800);
+            /* Ajustado para ser consistente com o texto da sua página */
+        }
+
+        .promotions-header h4 {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0;
+            /* Remover margin padrão do h4 */
+        }
+
+        .chevron {
+            color: var(--gray-400);
+            transition: transform 0.3s ease;
+        }
+
+        .subscription-link {
+            display: block;
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+
+        .subscription-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 3.5rem;
+            padding: 0 1.5rem;
+            border-radius: var(--radius);
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .outline-button {
+            background-color: white;
+            border: 1px solid var(--orange-200);
+            color: var(--gray-800);
+        }
+
+        .outline-button:hover {
+            background-color: var(--orange-50);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .button-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: 9999px;
+            background-color: var(--orange-100);
+            color: var(--orange-800);
+        }
+
+        .price {
+            font-weight: 700;
+        }
+
+        .highlight {
+            color: var(--orange-600);
+        }
+
+        /* Estilo adicionado para o vídeo, tentando prevenir tela cheia no iOS */
+
+        video::-webkit-media-controls-fullscreen-button {
+            display: none !important;
+        }
+
+        video::-webkit-media-controls-play-button {
+            display: none !important;
+            /* Esconde o botão de play grande se aparecer */
+        }
+
+        video::-webkit-media-controls-timeline {
+            display: none !important;
+        }
+
+        video::-webkit-media-controls-current-time-display {
+            display: none !important;
+        }
+
+        video::-webkit-media-controls-time-remaining-display {
+            display: none !important;
+        }
+
+        video::-webkit-media-controls-mute-button {
+            display: none !important;
+        }
+
+        video::-webkit-media-controls-toggle-closed-captions-button {
+            display: none !important;
+        }
+
+        video::-webkit-media-controls-enclosure {
+            overflow: hidden !important;
+        }
+
+        video {
+            /* Adiciona um estilo para o elemento de vídeo em si */
+            max-width: 100%;
+            /* Garante que o vídeo não exceda a largura do contêiner */
+            height: auto;
+            /* Mantém a proporção */
+            display: block;
+            /* Remove espaços extras abaixo do vídeo */
+        }
+    </style>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy | Vitoria Martins</title>
+    <script async="" src="js/fbevents.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-100">
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center items-center h-16">
+                <img class="h-9 w-auto" src="images/privacy.svg" alt="Logo">
+            </div>
+        </div>
+    </nav>
+
+    <div class="relative max-w-3xl mx-auto rounded-bottom-3">
+        <img class="w-full h-64 object-cover" src="C:\Users\keven\Downloads\banner.webp.png" alt="Banner">
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+
+        <div class="absolute bottom-4 right-4 text-white">
+            <span class="block">647 posts • 86k likes</span>
+        </div>
+
+        <div class="absolute -bottom-16 left-6">
+            <img class="h-24 w-24 rounded-full border-4 border-white object-cover" src="C:\Users\keven\Downloads\banne.webp.webp" alt="Perfil">
+        </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto mt-16 px-6">
+        <div>
+            <div class="flex items-center">
+                <h2 class="text-lg font-bold text-black">Vitoria Martins</h2>
+                <img class="h-5 w-5 ml-2" src="images/badge-check.svg" alt="Verificado">
+            </div>
+            <p class="text-sm text-gray-600">@vivi.m4rtins</p>
+        </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto bg-white p-6 rounded-lg shadow-lg mt-4">
+        <p id="profile-details" class="text-gray-800 text-sm blurred">
+            Oi, amores! 🌟 Estou super animada por começar essa jornada incrível com vocês no meu Privacy! 🎉 Conteúdos exclusivos, vídeos que já gravei com algumas amigas, ex-namorados e até minha rotina durante o banho. 😈 Te espero aqui! 😚
+            <strong>Todo e qualquer conteúdo publicado neste perfil (fotos, vídeos, áudios, textos e demais materiais) é propriedade exclusiva de Larissa Carvalho (CPF/CNPJ regularizado), nos termos da Lei 9.610/98 (Direitos Autorais).</strong>
+        </p>
+
+        <button id="toggleButton" class="mt-2 text-orange-500 hover:text-orange-600 focus:outline-none">
+            Ver mais
+        </button>
+
+        <div class="flex space-x-3 mt-4">
+            <a class='icon-circle' href='/redirecionar'>
+                <img src="images/x.png" alt="X">
+            </a>
+
+            <a class='icon-circle' href='/redirecionar'>
+                <img src="images/instagram.png" alt="Instagram">
+            </a>
+
+            <a class='icon-circle' href='/redirecionar'>
+                <img src="images/tiktok.png" alt="TikTok">
+            </a>
+        </div>
+
+        <br>
+        <h6 class="title-subscribe">ASSINATURAS</h6>
+
+        <a class='subscribe-btn mt-2' href='https://go.paradisepagbr.com/oohpkr7m7t'>
+            <span>Assinar (1 mês)</span>
+            <span>R$ 20,00 / mês</span>
+        </a>
+
+        <div class="promotions">
+            <div class="promotions-header">
+                <h4>Promoções</h4>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 9l-7 7-7-7"></path>
+            </svg>
+            </div>
+            <a class='subscription-link' href='https://go.paradisepagbr.com/zuiln'>
+            <button class="subscription-button outline-button">
+              <div class="button-left">
+                <span>3 Meses</span>
+                <span class="badge">Economia</span>
+              </div>
+              <span class="price highlight">R$ 50,00</span>
+            </button>
+          </a>
+            <a class='subscription-link' href='https://go.paradisepagbr.com/u2mbn'>
+            <button class="subscription-button outline-button">
+              <div class="button-left">
+                <span>1 ANO</span>
+                <span class="badge">Melhor oferta</span>
+              </div>
+              <span class="price highlight">R$ 90,00</span>
+            </button>
+          </a>
+        </div>
+        <div class="stats">
+            <p>
+                647 posts • 503 fotos • 320 vídeos
+            </p>
+        </div>
+
+        <div class="image-container mt-4">
+            <img src="C:\Users\keven\Downloads\bruninha2.jpg" alt="Imagem">
+        </div>
+
+
+        <div class="image-container mt-4">
+            <div class="blur">
+                <img src="C:\Users\keven\Downloads\bruninha.jpg" alt="Imagem">
+            </div>
+            <img class="watermark" style="max-width: 200px" src="images/white-logo.png" alt="Marca d'água">
+        </div>
+
+        <div class="image-container mt-4">
+            <div class="blur">
+                <img src="C:\Users\keven\Downloads\bruninha3.jpg" alt="Imagem">
+            </div>
+            <img class="watermark" style="max-width: 200px" src="images/white-logo.png" alt="Marca d'água">
+        </div>
+
+        <div class="image-container mt-4">
+            <div class="blur">
+                <img src="C:\Users\keven\OneDrive\Documentos\hot\bruna cont\18\fotos\bruninha4.jpg" alt="Imagem">
+            </div>
+            <img class="watermark" style="max-width: 200px" src="images/white-logo.png" alt="Marca d'água">
+        </div>
+
+        <div class="video-container mt-4">
+            <div class="blur">
+                <video muted loop id="myVideo" playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback">
+                    <source src="C:\Users\keven\Downloads\bruninha4.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos HTML5.
+                </video>
+            </div>
+            <img class="watermark" src="images/white-logo.png" alt="Marca d'água">
+        </div>
+
+        <div class="stats">
+            <p>
+                647 posts • 503 fotos • 320 vídeos
+            </p>
+        </div>
+
+        <footer>
+            <a href='https://go.paradisepagbr.com/oohpkr7m7t'>🔒 DESBLOQUEAR TODOS OS CONTEÚDOS 🔒</a>
+        </footer>
+    </div>
+
+    <script>
+        function getFormattedDate(daysAhead = 3) {
+            const today = new Date();
+            today.setDate(today.getDate() + daysAhead);
+            const dd = String(today.getDate()).padStart(2, '0');
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const yyyy = today.getFullYear();
+            return `${dd}/${mm}/${yyyy}`;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const promoBanner = document.getElementById("promoBanner");
+            if (promoBanner) {
+                const expirationDate = getFormattedDate(0);
+                promoBanner.textContent = `ESSA PROMOÇÃO É VÁLIDA ATÉ ${expirationDate}`;
+            }
+
+            const toggleButton = document.getElementById("toggleButton");
+            const profileDetails = document.getElementById("profile-details");
+
+            toggleButton.addEventListener("click", function() {
+                if (profileDetails.classList.contains("blurred")) {
+                    profileDetails.classList.remove("blurred");
+                    toggleButton.textContent = "Ver menos";
+                } else {
+                    profileDetails.classList.add("blurred");
+                    toggleButton.textContent = "Ver mais";
+                }
+            });
+
+            const videoElement = document.getElementById("myVideo");
+            if (videoElement) {
+                const tryPlayVideo = () => {
+                    const playPromise = videoElement.play();
+                    if (playPromise !== undefined) {
+                        playPromise
+                            .then(() => {
+                                console.log("Vídeo iniciado com sucesso.");
+                                videoElement.muted = true;
+                            })
+                            .catch((error) => {
+                                console.log("Erro ao iniciar vídeo automaticamente:", error);
+                                setTimeout(() => {
+                                    videoElement.play().catch((e) => console.log("Tentativa adicional de play falhou:", e));
+                                }, 300);
+                            });
+                    }
+                };
+
+                tryPlayVideo();
+                window.addEventListener("load", tryPlayVideo);
+                document.body.addEventListener("touchstart", () => {
+                    videoElement.play().catch((e) => console.log("Falha ao iniciar com toque:", e));
+                }, {
+                    once: true
+                });
+
+                setInterval(() => {
+                    if (videoElement.paused) {
+                        videoElement.play().catch((e) => console.log("Falha ao reiniciar vídeo pausado:", e));
+                    }
+                }, 1000);
+
+                videoElement.addEventListener("click", function() {
+                    videoElement.muted = !videoElement.muted;
+                });
+
+                videoElement.addEventListener('webkitbeginfullscreen', (event) => {
+                    event.preventDefault();
+                });
+                videoElement.addEventListener('fullscreenchange', (event) => {
+                    if (document.fullscreenElement) {
+                        // if (document.exitFullscreen) {
+                        //     document.exitFullscreen();
+                        // }
+                    }
+                });
+            }
+
+            const promotionsHeader = document.querySelector(".promotions-header");
+            const promotionsButtons = document.querySelectorAll(
+                ".promotions .subscription-link"
+            );
+            const chevron = document.querySelector(".chevron");
+            let promotionsOpen = true;
+
+            if (promotionsHeader) {
+                promotionsHeader.addEventListener("click", () => {
+                    promotionsOpen = !promotionsOpen;
+
+                    if (promotionsOpen) {
+                        promotionsButtons.forEach((button) => {
+                            button.style.display = "block";
+                        });
+                        chevron.style.transform = "rotate(0deg)";
+                    } else {
+                        promotionsButtons.forEach((button) => {
+                            button.style.display = "none";
+                        });
+                        chevron.style.transform = "rotate(-90deg)";
+                    }
+                });
+
+                if (!promotionsOpen) {
+                    promotionsButtons.forEach((button) => {
+                        button.style.display = "none";
+                    });
+                    chevron.style.transform = "rotate(-90deg)";
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
